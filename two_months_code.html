@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy 2 Months 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: url("Background.jpg");
+  background-repeat: repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Envelope */
+.envelope {
+  width: 380px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 5;
+  transition: transform 0.3s ease;
+}
+
+/* Wrapper to keep things centered */
+.wrapper {
+  position: relative;
+  width: 400px;
+  height: 520px;
+}
+
+/* Letter */
+.letter {
+  width: 400px;
+  height: 520px;
+  background: url("letter_background.jpg");
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  font-family: 'Great Vibes', cursive;
+  font-size: 23px;
+  color: #5c2c2c;
+  display: none;
+  z-index: 1;
+  transition: transform 0.8s ease;
+}
+
+/* Photo */
+.photo {
+  width: 400px;
+  height: 520px;
+  object-fit: cover;
+  position: absolute;
+  display: none;
+  z-index: 3;
+  cursor: pointer;
+  transition: transform 0.8s ease;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="Envolope.jpg" class="envelope" id="env">
+
+<div class="wrapper">
+  <div class="letter" id="letter">
+    hey babe, <br>
+    I feel like i never say this enough but i love you so much, and i am so grateful to have you in my life. I still remember the first time we met and i never imagined how we will turn out and i'm so glad it turned out like this, cause babe i dont wanna be anywhere but in your arms. I love you alott and can't wait to going ahead with you, having fights but making sure that we get through it everytime with a smile, can't wait to love you even more to spend good and bad times with you and to support each other to achieve our life goals. Happy 2 months, my love here's to many more months and years of happiness together.<br>
+    Yours, <br>
+    Madhav<br>
+  </div>
+
+  <img src="us.jpg" class="photo" id="photo">
+</div>
+
+<script>
+let env = document.getElementById("env");
+let letter = document.getElementById("letter");
+let photo = document.getElementById("photo");
+
+let envClicks = 0;
+let photoClicks = 0;
+let opened = false;
+
+/* Envelope needs 4 clicks */
+env.addEventListener("click", function() {
+  envClicks++;
+
+  if(envClicks === 4){
+    env.style.display = "none";
+    letter.style.display = "block";
+    photo.style.display = "block";
+    opened = true;
+  }
+});
+
+/* Photo needs 6 clicks */
+photo.addEventListener("click", function() {
+  if(opened && photoClicks < 6){
+    photoClicks++;
+
+    if(photoClicks === 6){
+      photo.style.transform = "translateX(260px)";
+      letter.style.transform = "translateX(-260px)";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
